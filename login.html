@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung - Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1 class="login-title">Login Form</h1>
+        <form action="/home.html" method="POST">
+            <div class="form-group">
+                <label for="email" id="email-label">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password" id="password-label">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <center>
+            <button type="submit">Login</button>
+            </center>
+        </form>
+    </div>
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = "home.html"; // Change to your home page path if needed
+        });
+</script>
+</body>
+</html>

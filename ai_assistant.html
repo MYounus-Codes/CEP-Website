@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung - AI Assistant</title>
+</head>
+<body>
+    <!-- ai_assistant.html -->
+<!-- ...existing code... -->
+<div id="chat-container">
+    <div id="chat-messages"></div>
+    <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Ask about Samsung products..." required>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<script>
+const form = document.getElementById('chat-form');
+const input = document.getElementById('user-input');
+const messages = document.getElementById('chat-messages');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const userMessage = input.value;
+    messages.innerHTML += `<div><b>You:</b> ${userMessage}</div>`;
+    input.value = '';
+
+    const response = await fetch('http://localhost:8000/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: userMessage })
+    });
+
+    const data = await response.json();
+    messages.innerHTML += `<div><b>Assistant:</b> ${data.response}</div>`;
+    messages.scrollTop = messages.scrollHeight;
+});
+</script>
+<!-- ...existing code... -->
+</body>
+</html>
